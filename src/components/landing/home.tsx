@@ -1,42 +1,20 @@
-import { useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { Minus, Plus } from "lucide-react";
-
-const PLAY =
-  "https://play.google.com/store/apps/details?id=com.matrimony.wedinvite";
-
-const FUNCTIONS = [
-  {
-    id: "wedding",
-    label: "Wedding",
-    attending: 186,
-    waiting: 42,
-    declined: 18,
-    unsent: 24,
-  },
-  {
-    id: "reception",
-    label: "Reception",
-    attending: 240,
-    waiting: 61,
-    declined: 12,
-    unsent: 30,
-  },
-  {
-    id: "engagement",
-    label: "Engagement",
-    attending: 74,
-    waiting: 11,
-    declined: 6,
-    unsent: 8,
-  },
-] as const;
-
-type FunctionId = (typeof FUNCTIONS)[number]["id"];
+import {
+  DeviceFrame,
+  GuestListDemo,
+  GuestSummaryDemo,
+  InvitesDemo,
+} from "@/components/product-ui";
+import { SiteFooter } from "@/components/site/footer";
+import { SiteHeader } from "@/components/site/header";
+import { PlayBadge } from "@/components/site/play-badge";
+import { BRAND, PLAY_URL } from "@/lib/site";
 
 const POINTS = [
   {
     title: "The guest list is not one list",
-    body: "Mehandi, Engagement, Wedding, Reception. The same family is not on every function.",
+    body: "Mehendi, Engagement, Wedding, Reception. The same household is not invited to every function.",
   },
   {
     title: "A chat reply is not a count",
@@ -51,33 +29,55 @@ const POINTS = [
 const STEPS = [
   {
     n: "01",
-    title: "Design the card",
-    body: "Pick a template, then adjust it for each function.",
+    title: "Build your guest list together",
+    body: "Add guests by typing, from an Excel sheet or from your phone contacts. Family you invite as Contributors add their own guests.",
+    demo: "guests" as const,
   },
   {
     n: "02",
-    title: "Build the list",
-    body: "Import contacts or upload a file. A Co-Host or a Contributor can add their own guests.",
+    title: "Send on WhatsApp",
+    body: "Each household gets one personal invitation that lists only their events. Guests open a link — no app, no account.",
+    demo: "invites" as const,
   },
   {
     n: "03",
-    title: "Send, then watch",
-    body: "The invitation goes on WhatsApp. Guests open a link. They do not install the app, and they do not log in.",
+    title: "Track every RSVP",
+    body: "See who is attending, who has declined and who has not replied, for each event, as replies arrive.",
+    demo: "summary" as const,
   },
 ];
 
 const ROLES = [
   {
     title: "Host",
-    body: "Owns the celebration. Only the Host changes roles, or archives it.",
+    body: "Owns the celebration. Only the Host changes roles or archives it.",
   },
   {
     title: "Co-Host",
-    body: "Adds guests and can share an invite code. Cannot change roles or archive.",
+    body: "Helps manage guests and send. Cannot change roles or archive.",
   },
   {
     title: "Contributor",
-    body: "Adds guests, sends to those guests, and sees RSVPs only for them.",
+    body: "Adds their own guests, sends to those guests, and sees replies from those guests only.",
+  },
+];
+
+const WHY = [
+  {
+    title: "One list. Up to 10 events. Zero confusion.",
+    body: "Manage event-wise guest lists and RSVPs, from Mehendi to Reception.",
+  },
+  {
+    title: "WhatsApp invitations that feel personal",
+    body: "One invitation per household, listing only the events that household is invited to.",
+  },
+  {
+    title: "Your family helps, you stay in control",
+    body: "Invite a Co-Host to help manage guests and send. Contributors add their own guests and see replies from those guests only.",
+  },
+  {
+    title: "Every household gets its own invitation page",
+    body: "Guests open it with one tap: no app, no account. They see their events, date, time and venue, add them to their calendar and reply.",
   },
 ];
 
@@ -87,163 +87,153 @@ const PACKS = [
   { price: "999", count: "1,200" },
 ];
 
-export function HomePage({ faq }: { faq: { q: string; a: string }[] }) {
-  const [fn, setFn] = useState<FunctionId>("wedding");
-  const active = FUNCTIONS.find((item) => item.id === fn) ?? FUNCTIONS[0];
-  const rows = [
-    { label: "Attending", n: active.attending, edge: "border-yes" },
-    { label: "Awaiting reply", n: active.waiting, edge: "border-wait" },
-    { label: "Not attending", n: active.declined, edge: "border-no" },
-    { label: "Yet to send", n: active.unsent, edge: "border-send" },
-  ];
+function StepDemo({ kind }: { kind: (typeof STEPS)[number]["demo"] }) {
+  if (kind === "guests") return <GuestListDemo />;
+  if (kind === "invites") return <InvitesDemo />;
+  return <GuestSummaryDemo compact />;
+}
 
+export function HomePage({ faq }: { faq: { q: string; a: string }[] }) {
   return (
     <div className="min-h-screen bg-paper text-ink">
-      <header className="border-b border-line">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5">
-          <a href="#top" className="flex items-center">
-            <img src="/logo.png" alt="WedInvite" className="h-10 w-auto" />
-          </a>
-          <nav className="flex items-center gap-8 text-sm text-muted">
-            <a href="#work" className="hidden hover:text-ink md:inline">
-              How it works
-            </a>
-            <a href="#roles" className="hidden hover:text-ink md:inline">
-              Roles
-            </a>
-            <a href="#questions" className="hidden hover:text-ink sm:inline">
-              Questions
-            </a>
-            <a
-              href={PLAY}
-              className="rounded-lg bg-maroon px-4 py-2.5 font-medium text-paper hover:bg-maroon-deep"
-            >
-              Get the app
-            </a>
-          </nav>
+      <div className="hero-stage relative overflow-hidden">
+        <div className="hero-photo" aria-hidden>
+          <img
+            src="/images/envelope.jpg"
+            alt=""
+            className="hero-photo-pan"
+            width={1600}
+            height={1067}
+          />
         </div>
-      </header>
+        <div className="hero-veil grain" aria-hidden />
+        <SiteHeader />
 
-      <main id="top">
-        <section className="mx-auto grid max-w-6xl items-start gap-x-20 gap-y-12 px-5 py-16 lg:grid-cols-2 lg:py-24">
-          <div>
-            <p className="flex h-11 items-end pb-3 text-sm text-muted">
-              Wedding invitations, Made Easier
+        <section
+          id="top"
+          className="relative z-10 mx-auto grid max-w-6xl items-center gap-x-14 gap-y-10 px-5 pt-24 pb-14 lg:grid-cols-[1.2fr_0.8fr] lg:min-h-[calc(100vh-1px)] lg:pt-28 lg:pb-16"
+        >
+          <div className="text-paper">
+            <p className="enter text-sm tracking-wide text-paper/65">
+              by Matrimony.com · Built for Indian weddings with many events
             </p>
-            <h1 className="enter mt-8 max-w-xl font-display text-5xl leading-none font-medium tracking-tight text-maroon sm:text-6xl">
-              See who is coming, before you send the next message.
+            <h1 className="enter d1 mt-5 max-w-xl font-display text-4xl leading-[1.08] font-medium tracking-tight sm:text-5xl lg:text-[3.15rem]">
+              {BRAND}
             </h1>
-            <p className="enter d1 mt-6 max-w-md text-lg leading-relaxed text-muted">
-              One guest list for the celebration. A separate count for each
-              function. Replies come back from WhatsApp. You start with 100
-              free credits.
+            <p className="enter d1 mt-4 max-w-xl text-xl leading-snug text-paper/90 sm:text-2xl">
+              Send personal wedding invitations on WhatsApp.
             </p>
-            <a
-              href={PLAY}
-              className="enter d2 mt-8 inline-block rounded-lg bg-maroon px-5 py-3.5 font-medium text-paper transition-transform duration-150 ease-out hover:bg-maroon-deep active:scale-[0.96]"
-            >
-              Get the app
-            </a>
+            <p className="enter d2 mt-5 max-w-md text-lg leading-relaxed text-paper/75">
+              Track every RSVP for every event. Keep the whole family in sync.
+              Your first 100 invitations are free.
+            </p>
+            <div className="enter d3 mt-8 flex flex-wrap items-center gap-4">
+              <PlayBadge className="-ml-2" />
+              <a
+                href={PLAY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm text-paper/70 underline-offset-4 hover:text-paper hover:underline"
+              >
+                Open on Google Play
+              </a>
+            </div>
+            <ul className="enter d4 mt-10 flex flex-wrap gap-x-5 gap-y-2 text-sm text-paper/60">
+              <li>Up to 10 events</li>
+              <li aria-hidden className="text-paper/30">
+                ·
+              </li>
+              <li>A design for each event</li>
+              <li aria-hidden className="text-paper/30">
+                ·
+              </li>
+              <li>Guests need no app</li>
+            </ul>
           </div>
 
-          <aside className="enter bg-cream px-6 sm:px-8">
-            <div
-              className="flex h-11 items-end gap-6 border-b border-line"
-              role="tablist"
-              aria-label="Function"
-            >
-              {FUNCTIONS.map((item) => {
-                const on = item.id === fn;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={on}
-                    onClick={() => setFn(item.id)}
-                    className={
-                      on
-                        ? "-mb-px border-b-2 border-maroon pb-3 text-sm font-medium text-maroon"
-                        : "-mb-px border-b-2 border-transparent pb-3 text-sm text-muted hover:text-ink"
-                    }
-                  >
-                    {item.label}
-                  </button>
-                );
-              })}
-            </div>
-            <ul className="mt-2">
-              {rows.map((row) => (
-                <li
-                  key={row.label}
-                  className={`grid grid-cols-[1fr_auto] items-baseline gap-6 border-b border-l-2 border-line py-5 pl-4 ${row.edge}`}
-                >
-                  <span className="text-muted">{row.label}</span>
-                  <span
-                    key={`${active.id}-${row.label}`}
-                    className="count font-display text-4xl tabular-nums"
-                  >
-                    {row.n}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </aside>
+          <div className="enter d2 mx-auto w-full max-w-[340px] self-center lg:max-w-[360px]">
+            <DeviceFrame>
+              <GuestSummaryDemo />
+            </DeviceFrame>
+          </div>
         </section>
+      </div>
 
-        <section className="border-t border-line bg-cream">
+      <main>
+        <section className="bg-cream">
           <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 lg:grid-cols-12">
             <h2 className="font-display text-3xl font-medium lg:col-span-4">
               A sheet hides the part that matters.
             </h2>
             <ol className="lg:col-span-8">
-              {POINTS.map((item, index) => (
+              {POINTS.map((item) => (
                 <li
                   key={item.title}
-                  className="grid grid-cols-[2.5rem_1fr] gap-4 border-t border-line py-5"
+                  className="border-t border-line py-5 first:border-t-0 first:pt-0"
                 >
-                  <span className="pt-1 text-sm text-muted">0{index + 1}</span>
-                  <div>
-                    <h3 className="font-display text-xl font-medium">
-                      {item.title}
-                    </h3>
-                    <p className="mt-1 max-w-lg leading-relaxed text-muted">
-                      {item.body}
-                    </p>
-                  </div>
+                  <h3 className="font-display text-xl font-medium">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1 max-w-lg leading-relaxed text-muted">
+                    {item.body}
+                  </p>
                 </li>
               ))}
             </ol>
           </div>
         </section>
 
-        <section id="work" className="border-t border-line">
+        <div className="section-rule" aria-hidden />
+
+        <section id="work">
+          <div className="mx-auto max-w-6xl px-5 py-20">
+            <div className="max-w-2xl">
+              <h2 className="font-display text-3xl font-medium sm:text-4xl">
+                Three steps, then the list is live.
+              </h2>
+            </div>
+            <ol className="mt-14 grid gap-10 lg:grid-cols-3">
+              {STEPS.map((step) => (
+                <li key={step.n}>
+                  <DeviceFrame className="mb-5">
+                    <StepDemo kind={step.demo} />
+                  </DeviceFrame>
+                  <h3 className="font-display text-xl font-medium">
+                    {step.title}
+                  </h3>
+                  <p className="mt-2 max-w-sm leading-relaxed text-muted">
+                    {step.body}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section className="bg-cream">
           <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 lg:grid-cols-12">
             <h2 className="font-display text-3xl font-medium lg:col-span-4">
-              Three steps, then the list is live.
+              Why WedInvite
             </h2>
-            <ol className="lg:col-span-8">
-              {STEPS.map((step) => (
-                <li
-                  key={step.n}
-                  className="grid grid-cols-[2.5rem_1fr] gap-4 border-t border-line py-5"
+            <div className="lg:col-span-8">
+              {WHY.map((item) => (
+                <div
+                  key={item.title}
+                  className="border-t border-line py-5 first:border-t-0 first:pt-0"
                 >
-                  <span className="pt-1 text-sm text-maroon">{step.n}</span>
-                  <div>
-                    <h3 className="font-display text-xl font-medium">
-                      {step.title}
-                    </h3>
-                    <p className="mt-1 max-w-lg leading-relaxed text-muted">
-                      {step.body}
-                    </p>
-                  </div>
-                </li>
+                  <h3 className="font-display text-xl font-medium">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 max-w-xl leading-relaxed text-muted">
+                    {item.body}
+                  </p>
+                </div>
               ))}
-            </ol>
+            </div>
           </div>
         </section>
 
-        <section id="roles" className="border-t border-line bg-cream">
+        <section id="roles">
           <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 lg:grid-cols-12">
             <h2 className="font-display text-3xl font-medium lg:col-span-4">
               The family can help. They do not all get the same control.
@@ -252,7 +242,7 @@ export function HomePage({ faq }: { faq: { q: string; a: string }[] }) {
               {ROLES.map((role) => (
                 <div
                   key={role.title}
-                  className="grid gap-1 border-t border-line py-5 sm:grid-cols-[9rem_1fr] sm:gap-8"
+                  className="grid gap-1 border-t border-line py-5 first:border-t-0 first:pt-0 sm:grid-cols-[9rem_1fr] sm:gap-8"
                 >
                   <dt className="font-display text-xl font-medium">
                     {role.title}
@@ -266,28 +256,36 @@ export function HomePage({ faq }: { faq: { q: string; a: string }[] }) {
           </div>
         </section>
 
-        <section id="invitations" className="border-t border-line">
+        <section id="invitations" className="bg-cream">
           <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <h2 className="font-display text-3xl font-medium">
-                100 credits to start
+                Start free. Add credits when you need them.
               </h2>
               <p className="mt-4 max-w-xs leading-relaxed text-muted">
-                Free credits are used first. What you buy stays with that
-                celebration. It does not move to the next one.
+                Every new celebration starts with 100 free invitations. One
+                credit equals one invitation. Buy credit packs in the app.
               </p>
+              <Link
+                to="/credits"
+                className="mt-5 inline-block text-sm font-medium text-maroon underline-offset-4 hover:underline"
+              >
+                How credits work
+              </Link>
             </div>
-            <div className="grid grid-cols-2 gap-x-8 gap-y-10 border-t border-line pt-5 sm:grid-cols-4 lg:col-span-8">
-              <div>
+            <div className="grid grid-cols-2 gap-x-8 gap-y-10 border-t border-line pt-6 sm:grid-cols-4 lg:col-span-8 lg:border-t-0 lg:pt-0">
+              <div className="gold-edge pb-3">
                 <p className="font-display text-4xl tabular-nums text-maroon">
                   100
                 </p>
-                <p className="mt-2 text-sm text-muted">free credits</p>
+                <p className="mt-2 text-sm text-muted">
+                  free invitations per celebration
+                </p>
               </div>
               {PACKS.map((pack) => (
-                <div key={pack.price}>
+                <div key={pack.price} className="gold-edge pb-3">
                   <p className="font-display text-4xl tabular-nums">
-                    Rs {pack.price}
+                    ₹{pack.price}
                   </p>
                   <p className="mt-2 text-sm text-muted">
                     {pack.count} invitations
@@ -298,7 +296,7 @@ export function HomePage({ faq }: { faq: { q: string; a: string }[] }) {
           </div>
         </section>
 
-        <section id="questions" className="border-t border-line bg-cream">
+        <section id="questions">
           <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 lg:grid-cols-12">
             <h2 className="font-display text-3xl font-medium lg:col-span-4">
               Questions
@@ -307,7 +305,7 @@ export function HomePage({ faq }: { faq: { q: string; a: string }[] }) {
               {faq.map((item) => (
                 <details
                   key={item.q}
-                  className="group border-t border-line py-4"
+                  className="group border-t border-line py-4 first:border-t-0 first:pt-0"
                 >
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-medium">
                     {item.q}
@@ -323,29 +321,43 @@ export function HomePage({ faq }: { faq: { q: string; a: string }[] }) {
           </div>
         </section>
 
-        <section className="border-t border-line bg-maroon text-paper">
-          <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-5 py-16 sm:flex-row sm:items-end">
-            <h2 className="max-w-md font-display text-4xl font-medium">
-              The list is ready when the replies start.
-            </h2>
-            <a
-              href={PLAY}
-              className="rounded-lg bg-paper px-5 py-3.5 font-medium text-maroon hover:bg-cream"
+        <section className="border-y border-line bg-cream">
+          <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-5 py-14 sm:flex-row sm:items-center">
+            <div>
+              <h2 className="font-display text-2xl font-medium">
+                Free guest list and RSVP templates
+              </h2>
+              <p className="mt-2 max-w-lg text-muted">
+                Start on a sheet, then move to WedInvite when the family and
+                functions get complicated.
+              </p>
+            </div>
+            <Link
+              to="/tools/$slug"
+              params={{ slug: "wedding-guest-list-template" }}
+              className="rounded-md border border-line bg-paper px-5 py-3 font-medium transition-colors hover:border-maroon hover:text-maroon active:scale-[0.97]"
             >
-              Get the app
-            </a>
+              Browse free tools
+            </Link>
+          </div>
+        </section>
+
+        <section className="bg-maroon text-paper">
+          <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-5 py-16 sm:flex-row sm:items-end">
+            <div>
+              <h2 className="max-w-md font-display text-4xl font-medium">
+                The list is ready when the replies start.
+              </h2>
+              <p className="mt-3 text-paper/70">
+                Your first 100 invitations are free for each celebration.
+              </p>
+            </div>
+            <PlayBadge className="-ml-2 brightness-110" />
           </div>
         </section>
       </main>
 
-      <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-8 text-sm text-muted sm:flex-row sm:justify-between">
-          <p>Matrimony.com Limited</p>
-          <a className="hover:text-ink" href="mailto:support@wedinvite.com">
-            support@wedinvite.com
-          </a>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

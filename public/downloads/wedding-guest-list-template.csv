@@ -1,0 +1,4 @@
+Household,Contact person,Phone,Side (Bride/Groom/Both),Relationship,City,Expected headcount,Mehendi,Haldi,Sangeet,Wedding,Reception,Invitation sent (date),Notes
+Household 1 (example),[Name],[Phone],Bride,Family,[City],4,Y,Y,Y,Y,Y,,Call first (elder)
+Household 2 (example),[Name],[Phone],Groom,Friend,[City],2,,,Y,Y,Y,,
+Household 3 (example),[Name],[Phone],Both,Colleague,[City],1,,,,,Y,,Reception only
