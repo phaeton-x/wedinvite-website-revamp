@@ -1,0 +1,4 @@
+Household,Contact person,Phone,Mehendi reply,Mehendi count,Haldi reply,Haldi count,Sangeet reply,Sangeet count,Wedding reply,Wedding count,Reception reply,Reception count,Last reminder sent,Notes
+Household 1 (example),[Name],[Phone],Attending,3,Attending,3,Attending,4,Attending,4,Attending,4,,
+Household 2 (example),[Name],[Phone],,,,,Not attending,0,Attending,2,Attending,2,,
+Household 3 (example),[Name],[Phone],,,,,,,,,Pending,,[Date],Call if no reply

@@ -3,3 +3,8 @@ node_modules/
 .github_repo
 .env
 .env.*
+_dev-server.log
+screenshots/
+.vercel/
+.cursor/
+*.log
