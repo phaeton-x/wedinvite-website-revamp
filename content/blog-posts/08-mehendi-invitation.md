@@ -57,7 +57,7 @@ Practices differ. In some families it is mainly for women and close relatives; i
 
 > Namaste [Name] ji, we are holding [Bride]'s mehendi on [Date] at [Time], [Venue]. We would be happy to have you and the family. Please let us know.
 
-> [Name], mehndi night! [Date], [Time], [Venue]. Dress code: bright colours. 🎶
+> [Name], Mehendi night! [Date], [Time], [Venue]. Dress code: bright colours. 🎶
 
 ## Mehendi invitation in Hindi (with transliteration)
 

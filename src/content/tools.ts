@@ -1,85 +1,61 @@
-import { TOOL_MARKDOWN_POSTS } from "@/content/blog";
+import { BLOG_POSTS } from "./blog";
+import type { BlogPost } from "./blog";
 
-export type ToolPage = {
-  slug: string;
-  title: string;
-  description: string;
-  keyword: string;
-  sections: { h2: string; body: string[] }[];
-  downloadHref?: string;
-  downloadLabel?: string;
-  relatedBlog?: string;
+type Download = { href: string; label: string };
+
+export type ToolPage = BlogPost & {
+  downloads?: Download[];
+  widget?: "wording";
+  /** Body for tools that have no markdown source. */
   html?: string;
-  headings?: { id: string; text: string }[];
 };
 
-const MARKDOWN_TOOLS: ToolPage[] = TOOL_MARKDOWN_POSTS.map((post) => ({
-  slug: post.slug,
-  title: post.title,
-  description: post.description,
-  keyword: post.keyword,
-  sections: post.headings.map((heading) => ({
-    h2: heading.text,
-    body: [],
-  })),
-  headings: post.headings,
-  html: post.html,
-  downloadHref:
-    post.slug === "wedding-guest-list-template"
-      ? "/downloads/wedding-guest-list-template.csv"
-      : post.slug === "rsvp-tracker-template"
-        ? "/downloads/rsvp-tracker-template.csv"
-        : undefined,
-  downloadLabel:
-    post.slug === "wedding-guest-list-template" ||
-    post.slug === "rsvp-tracker-template"
-      ? "Download CSV template"
-      : undefined,
-  relatedBlog: post.related.find((slug) => !slug.includes("template")),
-}));
+const DOWNLOADS: Record<string, Download[]> = {
+  "wedding-guest-list-template": [
+    { href: "/downloads/wedding-guest-list-template.xlsx", label: "Download for Excel (XLSX)" },
+    { href: "/downloads/wedding-guest-list-template.csv", label: "Download as CSV" },
+  ],
+  "rsvp-tracker-template": [
+    { href: "/downloads/rsvp-tracker-template.csv", label: "Download the RSVP tracker (CSV)" },
+  ],
+};
+
+const GENERATOR_SECTIONS = [
+  ["Pick the event", "Mehendi, Haldi, Sangeet, Wedding, Reception or Engagement. The wording should name the function clearly."],
+  ["Pick the tone", "Formal for elders, warm for close family, short for friends on WhatsApp."],
+  ["Add names, date and venue", "Keep the facts exact. Put maps and long schedules on the invitation page instead of the message."],
+  ["Tips for each tone", "Formal: full names and “request the pleasure of your company”. Warm: “we would love you with us”. Short: the function, the date and the link."],
+] as const;
+
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+
+const GENERATOR: ToolPage = {
+  slug: "wedding-invitation-wording-generator",
+  path: "/tools/wedding-invitation-wording-generator",
+  kind: "tool",
+  title: "Wedding invitation wording generator",
+  description:
+    "Free wedding invitation wording generator. Pick the function and the tone, add names, date and venue, and copy WhatsApp-ready text.",
+  keyword: "wedding invitation wording generator",
+  keywords: ["wedding invitation wording", "whatsapp wedding invitation text"],
+  updated: "2026-12-02",
+  priority: 30,
+  pillar: false,
+  minutes: 2,
+  related: ["wedding-invitation-wording", "wedding-invitation-message", "wedding-invitation-message-for-whatsapp"],
+  headings: GENERATOR_SECTIONS.map(([h]) => ({ id: slug(h), text: h })),
+  faq: [],
+  html: GENERATOR_SECTIONS.map(([h, p]) => `<h2 id="${slug(h)}">${h}</h2>\n<p>${p}</p>`).join("\n"),
+  author: "WedInvite team",
+  widget: "wording",
+};
 
 export const TOOL_PAGES: ToolPage[] = [
-  ...MARKDOWN_TOOLS,
-  {
-    slug: "wedding-invitation-wording-generator",
-    title: "Wedding invitation wording generator",
-    description:
-      "Copy WhatsApp-ready wedding invitation wording by event and tone — formal, warm or short.",
-    keyword: "wedding invitation wording",
-    relatedBlog: "wedding-invitation-wording",
-    sections: [
-      {
-        h2: "Pick the event",
-        body: [
-          "Mehendi, Haldi, Sangeet, Wedding, Reception or Engagement — wording should name the function clearly.",
-        ],
-      },
-      {
-        h2: "Pick the tone",
-        body: [
-          "Formal for elders, warm for close family, short for WhatsApp friends.",
-        ],
-      },
-      {
-        h2: "Add names, date, venue",
-        body: [
-          "Keep facts accurate. Put maps and long schedules on the linked invitation page when you use WedInvite.",
-        ],
-      },
-      {
-        h2: "Copy WhatsApp-ready text",
-        body: [
-          "Use the generator below to copy a draft. Edit names before you send.",
-        ],
-      },
-      {
-        h2: "Tips for each tone",
-        body: [
-          "Formal: full names and “request the pleasure”. Warm: “we would love you with us”. Short: function + date + link.",
-        ],
-      },
-    ],
-  },
+  ...BLOG_POSTS.filter((post) => post.kind === "tool").map((post) => ({
+    ...post,
+    downloads: DOWNLOADS[post.slug],
+  })),
+  GENERATOR,
 ];
 
 export function getTool(slug: string) {
