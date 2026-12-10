@@ -1,44 +1,29 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
+import { StorePicker } from "@/components/landing/app-link";
 import appCss from "../styles.css?url";
 
-import { SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site";
+const APP_NAME = "WedInvite";
 
 export const Route = createRootRoute({
-  head: () => ({
+  head: ({ matches }) => ({
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: SITE_TITLE },
-      { name: "theme-color", content: "#701428" },
-      {
-        name: "description",
-        content: SITE_DESCRIPTION,
-      },
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
+      /* Pages set their own title. Only the root matching means no page has this address. */
+      { title: matches.length === 1 ? `Page not found | ${APP_NAME}` : APP_NAME },
+      { name: "theme-color", content: "#6b1d2a" },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       { rel: "stylesheet", href: appCss },
       { rel: "manifest", href: "/__grok/manifest.webmanifest" },
       { rel: "apple-touch-icon", href: "/__grok/icon-180.png" },
-      {
-        rel: "preconnect",
-        href: "https://fonts.googleapis.com",
-      },
-      {
-        rel: "preconnect",
-        href: "https://fonts.gstatic.com",
-        crossOrigin: "anonymous",
-      },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap",
-      },
     ],
   }),
   component: () => (
-    <html lang="en" className="antialiased" suppressHydrationWarning>
+    <html lang="en-IN" className="antialiased" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
@@ -46,6 +31,7 @@ export const Route = createRootRoute({
         <PreviewHostBridge />
         <AuthProvider>
           <Outlet />
+          <StorePicker />
         </AuthProvider>
         <Scripts />
       </body>
