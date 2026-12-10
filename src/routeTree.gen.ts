@@ -10,12 +10,11 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AboutRouteImport } from './routes/about'
-import { Route as CreditsRouteImport } from './routes/credits'
-import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as AppRouteImport } from './routes/app'
+import { Route as DesignsRouteImport } from './routes/designs'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
-import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TermsAndConditionsRouteImport } from './routes/terms-and-conditions'
+import { Route as WhatsappWeddingInvitationRouteImport } from './routes/whatsapp-wedding-invitation'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as ToolsSlugRouteImport } from './routes/tools/$slug'
@@ -25,19 +24,14 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AboutRoute = AboutRouteImport.update({
-  id: '/about',
-  path: '/about',
+const AppRoute = AppRouteImport.update({
+  id: '/app',
+  path: '/app',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CreditsRoute = CreditsRouteImport.update({
-  id: '/credits',
-  path: '/credits',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PrivacyRoute = PrivacyRouteImport.update({
-  id: '/privacy',
-  path: '/privacy',
+const DesignsRoute = DesignsRouteImport.update({
+  id: '/designs',
+  path: '/designs',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
@@ -45,16 +39,17 @@ const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
   path: '/privacy-policy',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TermsRoute = TermsRouteImport.update({
-  id: '/terms',
-  path: '/terms',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const TermsAndConditionsRoute = TermsAndConditionsRouteImport.update({
   id: '/terms-and-conditions',
   path: '/terms-and-conditions',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WhatsappWeddingInvitationRoute =
+  WhatsappWeddingInvitationRouteImport.update({
+    id: '/whatsapp-wedding-invitation',
+    path: '/whatsapp-wedding-invitation',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
   id: '/blog/',
   path: '/blog/',
@@ -73,24 +68,22 @@ const ToolsSlugRoute = ToolsSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/about': typeof AboutRoute
-  '/credits': typeof CreditsRoute
-  '/privacy': typeof PrivacyRoute
+  '/app': typeof AppRoute
+  '/designs': typeof DesignsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
-  '/terms': typeof TermsRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
+  '/whatsapp-wedding-invitation': typeof WhatsappWeddingInvitationRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/tools/$slug': typeof ToolsSlugRoute
   '/blog/': typeof BlogIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/about': typeof AboutRoute
-  '/credits': typeof CreditsRoute
-  '/privacy': typeof PrivacyRoute
+  '/app': typeof AppRoute
+  '/designs': typeof DesignsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
-  '/terms': typeof TermsRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
+  '/whatsapp-wedding-invitation': typeof WhatsappWeddingInvitationRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/tools/$slug': typeof ToolsSlugRoute
   '/blog': typeof BlogIndexRoute
@@ -98,12 +91,11 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/about': typeof AboutRoute
-  '/credits': typeof CreditsRoute
-  '/privacy': typeof PrivacyRoute
+  '/app': typeof AppRoute
+  '/designs': typeof DesignsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
-  '/terms': typeof TermsRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
+  '/whatsapp-wedding-invitation': typeof WhatsappWeddingInvitationRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/tools/$slug': typeof ToolsSlugRoute
   '/blog/': typeof BlogIndexRoute
@@ -112,36 +104,33 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/about'
-    | '/credits'
-    | '/privacy'
+    | '/app'
+    | '/designs'
     | '/privacy-policy'
-    | '/terms'
     | '/terms-and-conditions'
+    | '/whatsapp-wedding-invitation'
     | '/blog/$slug'
     | '/tools/$slug'
     | '/blog/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/about'
-    | '/credits'
-    | '/privacy'
+    | '/app'
+    | '/designs'
     | '/privacy-policy'
-    | '/terms'
     | '/terms-and-conditions'
+    | '/whatsapp-wedding-invitation'
     | '/blog/$slug'
     | '/tools/$slug'
     | '/blog'
   id:
     | '__root__'
     | '/'
-    | '/about'
-    | '/credits'
-    | '/privacy'
+    | '/app'
+    | '/designs'
     | '/privacy-policy'
-    | '/terms'
     | '/terms-and-conditions'
+    | '/whatsapp-wedding-invitation'
     | '/blog/$slug'
     | '/tools/$slug'
     | '/blog/'
@@ -149,12 +138,11 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AboutRoute: typeof AboutRoute
-  CreditsRoute: typeof CreditsRoute
-  PrivacyRoute: typeof PrivacyRoute
+  AppRoute: typeof AppRoute
+  DesignsRoute: typeof DesignsRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
-  TermsRoute: typeof TermsRoute
   TermsAndConditionsRoute: typeof TermsAndConditionsRoute
+  WhatsappWeddingInvitationRoute: typeof WhatsappWeddingInvitationRoute
   BlogSlugRoute: typeof BlogSlugRoute
   ToolsSlugRoute: typeof ToolsSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
@@ -169,25 +157,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/about': {
-      id: '/about'
-      path: '/about'
-      fullPath: '/about'
-      preLoaderRoute: typeof AboutRouteImport
+    '/app': {
+      id: '/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AppRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/credits': {
-      id: '/credits'
-      path: '/credits'
-      fullPath: '/credits'
-      preLoaderRoute: typeof CreditsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/privacy': {
-      id: '/privacy'
-      path: '/privacy'
-      fullPath: '/privacy'
-      preLoaderRoute: typeof PrivacyRouteImport
+    '/designs': {
+      id: '/designs'
+      path: '/designs'
+      fullPath: '/designs'
+      preLoaderRoute: typeof DesignsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy-policy': {
@@ -197,18 +178,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyPolicyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/terms': {
-      id: '/terms'
-      path: '/terms'
-      fullPath: '/terms'
-      preLoaderRoute: typeof TermsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/terms-and-conditions': {
       id: '/terms-and-conditions'
       path: '/terms-and-conditions'
       fullPath: '/terms-and-conditions'
       preLoaderRoute: typeof TermsAndConditionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/whatsapp-wedding-invitation': {
+      id: '/whatsapp-wedding-invitation'
+      path: '/whatsapp-wedding-invitation'
+      fullPath: '/whatsapp-wedding-invitation'
+      preLoaderRoute: typeof WhatsappWeddingInvitationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/': {
@@ -237,12 +218,11 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AboutRoute: AboutRoute,
-  CreditsRoute: CreditsRoute,
-  PrivacyRoute: PrivacyRoute,
+  AppRoute: AppRoute,
+  DesignsRoute: DesignsRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
-  TermsRoute: TermsRoute,
   TermsAndConditionsRoute: TermsAndConditionsRoute,
+  WhatsappWeddingInvitationRoute: WhatsappWeddingInvitationRoute,
   BlogSlugRoute: BlogSlugRoute,
   ToolsSlugRoute: ToolsSlugRoute,
   BlogIndexRoute: BlogIndexRoute,
