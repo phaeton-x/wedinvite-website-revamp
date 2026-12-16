@@ -216,9 +216,7 @@ function Hero() {
       <Lotus className="-z-10 bottom-[-15rem] left-[-13rem] hidden size-[38rem] text-brass/[0.24] lg:block" />
       <Lotus className="-z-10 top-[36%] right-[-12rem] size-[26rem] text-brass/[0.2] lg:hidden" />
       <div className={`${WRAP} relative z-10 mt-6 pb-16 sm:mt-8 sm:pb-20 lg:mt-0 lg:pt-[max(8.5rem,17svh)] lg:pb-0`}>
-        {/* Phones: headline, then both buttons, so they sit above the fold; the
-            description follows. Wider screens keep the usual order. */}
-        <div className="flex max-w-[36rem] flex-col sm:block lg:max-w-[min(46rem,54vw)]">
+        <div className="max-w-[36rem] lg:max-w-[min(46rem,54vw)]">
           <h1
             className="enter font-display text-[2.12rem] leading-[0.98] font-[520] min-[400px]:text-[2.45rem] sm:leading-[0.94] tracking-[-0.018em] text-ink sm:text-[4.5rem] lg:text-[clamp(3.6rem,5vw,5.25rem)]"
             style={d(80)}
@@ -228,15 +226,14 @@ function Hero() {
             wedding invitation, on WhatsApp.
           </h1>
           <p
-            className="enter order-3 mt-7 max-w-[31rem] text-[17px] leading-relaxed text-ink/70 sm:text-xl"
+            className="enter mt-4 max-w-[31rem] text-[17px] leading-relaxed text-ink/70 sm:mt-7 sm:text-xl"
             style={d(200)}
           >
-            Send each household one invitation with only their events.
-            WedInvite tracks RSVPs for every event and lines up follow-ups for
-            guests who haven't replied, so you just tap Send.
+            Pick the ceremonies each family is invited to. WedInvite tracks
+            every reply and lines up a reminder for anyone who hasn't answered.
           </p>
           <div
-            className="enter order-2 mt-4 flex flex-col gap-2.5 sm:mt-9 sm:flex-row sm:items-center sm:gap-3"
+            className="enter mt-5 flex flex-col gap-2.5 sm:mt-9 sm:flex-row sm:items-center sm:gap-3"
             style={d(320)}
           >
             <AppLink campaign="home-hero" className={PRIMARY}>
@@ -247,7 +244,7 @@ function Hero() {
               See how it works
             </a>
           </div>
-          <p className="enter order-4 mt-5 text-sm text-ink/60 sm:mt-6" style={d(420)}>
+          <p className="enter mt-5 text-sm text-ink/60 sm:mt-6" style={d(420)}>
             By Matrimony.com · First 100 credits free · On Android and iPhone ·
             Guests need no app
           </p>
