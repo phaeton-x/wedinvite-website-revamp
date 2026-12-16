@@ -523,25 +523,32 @@ function AppPinned({ small = false }: { small?: boolean }) {
  */
 const PHONE_ZOOM = 0.58;
 
-/* The title over each side of the comparison: a cross for the usual way, a
-   tick for WedInvite, set large in the display face. */
+/* The title over each side of the comparison, set large in the display face. */
 function SideTitle({ fix = false, compact = false }: { fix?: boolean; compact?: boolean }) {
+  return (
+    <span
+      className={`block font-display leading-none font-[560] tracking-[-0.01em] whitespace-nowrap ${
+        compact ? "text-[1.15rem]" : "text-[2rem] lg:text-[2.25rem] xl:text-[1.9rem] 2xl:text-[2.15rem]"
+      } ${fix ? "text-maroon" : "text-ink/75"}`}
+    >
+      {fix ? "With WedInvite" : "The usual way"}
+    </span>
+  );
+}
+
+/* A cross or a tick sitting on the corner of each side's card, in the same
+   colour as that side's numbered pins: maroon for the usual way, green for
+   WedInvite. */
+function CornerMark({ fix = false, small = false, className = "" }: { fix?: boolean; small?: boolean; className?: string }) {
   const Icon = fix ? Check : X;
   return (
     <span
-      className={`flex items-center font-display leading-none font-[560] tracking-[-0.01em] whitespace-nowrap ${
-        compact ? "gap-1.5 text-[1.12rem]" : "gap-3 text-[2rem] lg:text-[2.25rem] xl:text-[1.8rem] 2xl:text-[2.1rem]"
-      } ${fix ? "text-maroon" : "text-ink/75"}`}
+      className={`absolute z-10 grid place-items-center rounded-full text-paper shadow-[0_10px_18px_-10px_rgba(31,23,20,0.8)] ring-paper ${small ? "size-9 ring-[3px]" : "size-11 ring-4"} ${
+        fix ? "bg-yes" : "bg-maroon"
+      } ${className}`}
+      aria-hidden="true"
     >
-      <span
-        className={`grid shrink-0 place-items-center rounded-full ${compact ? "size-5" : "size-9 xl:size-8"} ${
-          fix ? "bg-maroon text-paper" : "bg-ink/10 text-ink/60"
-        }`}
-        aria-hidden="true"
-      >
-        <Icon className={compact ? "size-3" : "size-[18px] xl:size-4"} strokeWidth={3} />
-      </span>
-      {fix ? "With WedInvite" : "The usual way"}
+      <Icon className={small ? "size-4" : "size-5"} strokeWidth={3} />
     </span>
   );
 }
@@ -550,6 +557,9 @@ function PhonePairs() {
   const half = "flex flex-col items-center px-2 pt-4 pb-5";
   return (
     <div className="mt-8 sm:hidden">
+      <div className="relative">
+      <CornerMark small className="-top-3 -left-2" />
+      <CornerMark fix small className="-top-3 -right-2" />
       <div className="grid grid-cols-2 divide-x divide-ink/10 overflow-hidden rounded-[1.75rem] bg-cream ring-1 ring-line">
         <figure className={half}>
           <figcaption className="mb-4">
@@ -567,6 +577,7 @@ function PhonePairs() {
             <AppPinned />
           </div>
         </figure>
+      </div>
       </div>
       <ol className="mt-5">
         {NOTES.map((n, i) => (
@@ -629,7 +640,8 @@ function Pains() {
         <PhonePairs />
 
         <div className="mt-10 hidden grid-cols-1 gap-5 sm:grid xl:grid-cols-2 xl:gap-6">
-          <figure className={`${card} bg-wall`}>
+          <figure className={`${card} relative bg-wall`}>
+            <CornerMark className="-top-4 -left-4" />
             <ChatScreen />
             <figcaption className="w-full">
               <p className="mb-5">
@@ -639,7 +651,8 @@ function Pains() {
             </figcaption>
           </figure>
 
-          <figure className={`${card} bg-cream`}>
+          <figure className={`${card} relative bg-cream`}>
+            <CornerMark fix className="-top-4 -right-4 xl:-left-4 xl:right-auto" />
             <figcaption className="order-2 w-full sm:order-1">
               <p className="mb-5">
                 <SideTitle fix />
