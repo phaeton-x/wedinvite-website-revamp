@@ -212,17 +212,19 @@ function Hero() {
     <section className="relative isolate flex flex-col overflow-hidden bg-wall lg:block lg:min-h-[max(100svh,720px)]">
       <Lotus className="-z-10 bottom-[-15rem] left-[-13rem] hidden size-[38rem] text-brass/[0.24] lg:block" />
       <Lotus className="-z-10 top-[36%] right-[-12rem] size-[26rem] text-brass/[0.2] lg:hidden" />
-      <div className={`${WRAP} relative z-10 mt-8 pb-16 sm:mt-10 sm:pb-20 lg:mt-0 lg:pt-[max(8.5rem,17svh)] lg:pb-0`}>
-        <div className="max-w-[36rem] lg:max-w-[min(46rem,54vw)]">
+      <div className={`${WRAP} relative z-10 mt-7 pb-16 sm:mt-8 sm:pb-20 lg:mt-0 lg:pt-[max(8.5rem,17svh)] lg:pb-0`}>
+        {/* Phones: headline, then both buttons, so they sit above the fold; the
+            description follows. Wider screens keep the usual order. */}
+        <div className="flex max-w-[36rem] flex-col sm:block lg:max-w-[min(46rem,54vw)]">
           <h1
-            className="enter font-display text-[3.15rem] leading-[0.94] font-[520] tracking-[-0.018em] text-ink sm:text-[4.5rem] lg:text-[clamp(3.6rem,5vw,5.25rem)]"
+            className="enter font-display text-[2.3rem] leading-[1] font-[520] min-[400px]:text-[2.45rem] sm:leading-[0.94] tracking-[-0.018em] text-ink sm:text-[4.5rem] lg:text-[clamp(3.6rem,5vw,5.25rem)]"
             style={d(80)}
           >
             <em className="font-[500] text-maroon italic">Personalised</em>{" "}
             WhatsApp wedding invitations for your guests.
           </h1>
           <p
-            className="enter mt-7 max-w-[31rem] text-lg leading-relaxed text-ink/70 sm:text-xl"
+            className="enter order-3 mt-7 max-w-[31rem] text-[17px] leading-relaxed text-ink/70 sm:text-xl"
             style={d(200)}
           >
             Send each household one invitation with only their events.
@@ -230,7 +232,7 @@ function Hero() {
             guests who haven't replied, so you just tap Send.
           </p>
           <div
-            className="enter mt-9 flex flex-col gap-3 sm:flex-row sm:items-center"
+            className="enter order-2 mt-5 flex flex-col gap-2.5 sm:mt-9 sm:flex-row sm:items-center sm:gap-3"
             style={d(320)}
           >
             <AppLink campaign="home-hero" className={PRIMARY}>
@@ -241,7 +243,7 @@ function Hero() {
               See how it works
             </a>
           </div>
-          <p className="enter mt-6 text-sm text-ink/60" style={d(420)}>
+          <p className="enter order-4 mt-5 text-sm text-ink/60 sm:mt-6" style={d(420)}>
             By Matrimony.com · First 100 credits free · On Android and iPhone ·
             Guests need no app
           </p>
@@ -300,7 +302,7 @@ function Hero() {
           className="enter-develop aspect-[16/9] w-full object-cover mix-blend-multiply brightness-[1.14] contrast-[1.04] [mask-image:linear-gradient(to_bottom,#000_86%,transparent_100%)]"
           style={d(0)}
         />
-        <div className="relative z-10 -mt-7 mr-5 ml-auto w-[min(15.5rem,72%)] sm:mr-8" aria-hidden="true">
+        <div className="absolute right-4 -bottom-4 z-10 w-[min(16.5rem,78%)] sm:right-8 sm:bottom-4" aria-hidden="true">
           <ReplyFeed slots={1} step={58} compact />
         </div>
       </div>
