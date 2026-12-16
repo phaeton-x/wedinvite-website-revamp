@@ -1,20 +1,20 @@
 ---
 title: "How WedInvite Credits Work: 1 Credit Per Message"
-meta_description: "How WedInvite credits work: 1 credit per message, your first 100 invitations are free, and packs from ₹249."
+meta_description: "How WedInvite credits work: 1 credit per WhatsApp message, 100 free credits per celebration, and packs from ₹249."
 slug: wedinvite-credits-explained
 url: /blog/wedinvite-credits-explained
 canonical: https://www.wedinvite.com/blog/wedinvite-credits-explained
 lang: en-IN
 primary_keyword: "wedinvite credits"
-secondary_keywords: ["wedinvite messages", "wedinvite free invitations", "how many invitations are free on wedinvite"]
+secondary_keywords: ["wedinvite messages", "wedinvite free credits", "how many credits are free on wedinvite"]
 page_type: Product FAQ (type C)
 og_title: "How WedInvite Credits Work: 1 Credit Per Message"
-og_description: "How WedInvite credits work: 1 credit per message, your first 100 invitations are free, and packs from ₹249."
+og_description: "How WedInvite credits work: 1 credit per WhatsApp message, 100 free credits per celebration, and packs from ₹249."
 og_image: /assets/images/og/wedinvite-credits-explained.jpg
 hreflang: "en-IN"
 internal_links: ["whatsapp-wedding-invitation", "wedinvite-vs-ootsav-wedence-weddingkart", "wedding-invitation-apps-india", "wedding-rsvp-messages", "how-to-manage-wedding-guest-list"]
 author: WedInvite team
-last_updated: 2026-12-02
+last_updated: 2026-12-16
 status: draft
 priority: 27
 ---
@@ -25,9 +25,9 @@ WedInvite by Matrimony.com sends invitations to your guests on WhatsApp. Each me
 
 ## The basics
 
-- **1 credit is used for each message** WedInvite sends to a guest.
-- **Your first 100 invitations are free.** Each celebration starts with 100 free credits.
-- Every message sent to a guest uses 1 credit.
+- Each celebration starts with 100 free credits.
+- Every WhatsApp message sent to a guest household uses 1 credit.
+- A credit is used only when the message is delivered.
 
 ## What counts as a message
 
@@ -41,6 +41,10 @@ Count the households you want to invite, not the individual people. If you invit
 
 If you do not have enough credits, you need to buy credits before you can send. Credits are shown on the Invites page. You can upgrade or top up from the Profile page.
 
+## Do credits expire?
+
+Credits for a celebration expire 30 days after that celebration is archived. Credits belong to that celebration and cannot be moved to another one.
+
 ## Credit packs
 
 | Pack | Price | Approx. per credit |
@@ -49,7 +53,7 @@ If you do not have enough credits, you need to buy credits before you can send. 
 | 500 credits | ₹499 | ≈ ₹1.00 |
 | 1,200 credits | ₹999 | ≈ ₹0.83 |
 
-The per-credit figures are simple arithmetic (price divided by the number of credits), rounded as shown, and are approximate. We have not stated whether these prices include GST, and we have not stated whether credits expire. Check the app at the time you buy.
+The per-credit figures are simple arithmetic (price divided by the number of credits), rounded as shown, and are approximate. Credits belong to the celebration they are bought for. Credits for a celebration expire 30 days after that celebration is archived. Check the app at the time you buy for tax and other terms.
 
 ## Tips to use credits wisely
 
@@ -65,7 +69,7 @@ Your remaining credits are shown on the Invites page. To buy more, go to the Pro
 
 ### How many credits do I get for free?
 
-Your first 100 invitations are free. Each celebration starts with 100 free credits.
+Each celebration starts with 100 free credits.
 
 ### How many credits does one message use?
 
@@ -77,7 +81,7 @@ WedInvite sends one invitation to each household, so count households, not indiv
 
 ### Are credits per wedding or per account?
 
-The first 100 invitations are free for a celebration. Check the app for whether unused credits stay with that celebration or with your account.
+Credits belong to one celebration and cannot be moved to another. Each celebration starts with 100 free credits.
 
 ### What if I run out of free credits?
 
@@ -120,7 +124,7 @@ Packs are ₹249 for 200 credits, ₹499 for 500 credits and ₹999 for 1,200 cr
       "name": "How many credits do I get for free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Your first 100 invitations are free. Each celebration starts with 100 free credits."
+        "text": "Each celebration starts with 100 free credits."
       }
     },
     {
@@ -144,7 +148,7 @@ Packs are ₹249 for 200 credits, ₹499 for 500 credits and ₹999 for 1,200 cr
       "name": "Are credits per wedding or per account?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The first 100 invitations are free for a celebration. Check the app for whether unused credits stay with that celebration or with your account."
+        "text": "Credits belong to one celebration and cannot be moved to another. Each celebration starts with 100 free credits."
       }
     },
     {

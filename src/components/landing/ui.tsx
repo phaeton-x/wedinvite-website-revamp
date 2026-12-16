@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import type { CSSProperties } from "react";
 import type { CardDesign } from "@/lib/cards";
 import * as Dialog from "@radix-ui/react-dialog";
@@ -70,10 +70,10 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
         Skip to content
       </a>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-300 ease-[var(--ease-out-strong)] ${
+        className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-300 ease-[var(--ease-out-strong)] ${
           filled
-            ? "bg-paper/80 shadow-[0_1px_0_0_var(--color-line)] backdrop-blur-xl backdrop-saturate-150"
-            : "bg-transparent"
+            ? "frost border-[#d8c8b2]"
+            : "border-transparent max-lg:frost max-lg:border-[#d8c8b2]"
         }`}
       >
         <div className={`${WRAP} flex h-[4.5rem] items-center justify-between gap-6`}>
@@ -92,7 +92,7 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
             ))}
             <AppLink
               campaign="header"
-              className={`${BTN} ml-3 min-h-11 bg-maroon px-5 pt-0.5 text-sm text-paper hover:bg-maroon-deep`}
+              className={`${BTN} header-cta ml-3 min-h-11 bg-maroon px-5 pt-0.5 text-sm text-paper hover:bg-maroon-deep`}
             >
               Get the app
             </AppLink>
@@ -209,22 +209,53 @@ export function SiteFooter() {
   );
 }
 
+/**
+ * Phones: the one app button that follows the reader. It shows once the hero
+ * is passed and steps aside whenever another app button is on screen, so there
+ * is only ever one. While it shows, the header's button hides (see .header-cta).
+ */
 export function MobileBar({ campaign = "mobile-bar" }: { campaign?: string }) {
-  const [show, setShow] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [otherCta, setOtherCta] = useState(false);
+  const show = scrolled && !otherCta;
+
   useEffect(() => {
-    const on = () => setShow(window.scrollY > 640);
+    const on = () => setScrolled(window.scrollY > 640);
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
+
+  useEffect(() => {
+    const visible = new Set<Element>();
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) visible.add(e.target);
+        else visible.delete(e.target);
+      }
+      setOtherCta(visible.size > 0);
+    });
+    document
+      .querySelectorAll('main a[href^="/app"], main [data-store-buttons]')
+      .forEach((el) => !el.closest("[data-mobile-bar]") && io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.dataset.bar = show ? "on" : "off";
+    return () => {
+      delete document.documentElement.dataset.bar;
+    };
+  }, [show]);
   return (
     <div
       className={`fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper/90 px-5 pt-3 backdrop-blur-xl transition-transform duration-300 ease-[var(--ease-out-strong)] md:hidden ${
         show ? "translate-y-0" : "translate-y-full"
       }`}
       style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
+      data-mobile-bar
     >
-      <AppLink campaign={campaign} className={`${PRIMARY} w-full`} tabIndex={show ? 0 : -1}>
+      <AppLink campaign={campaign} className={`${PRIMARY} w-full`} tabIndex={show ? 0 : -1} hidden={!show}>
         Start with 100 free credits
       </AppLink>
     </div>
@@ -328,4 +359,15 @@ export function DoorCard({
       />
     </button>
   );
+}
+
+/**
+ * The fill of a gliding tab pill. The outer pill glides; this inner layer
+ * squashes as it lands, a little stretch along the way it moved, then settles.
+ * Re-keyed on every change so it plays again; still on the first render.
+ */
+export function PillFill({ at, className = "bg-maroon" }: { at: string | number; className?: string }) {
+  const first = useRef(at);
+  const moved = at !== first.current;
+  return <span key={String(at)} className={`absolute inset-0 rounded-full ${className} ${moved ? "squash" : ""}`} aria-hidden="true" />;
 }

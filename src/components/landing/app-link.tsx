@@ -24,12 +24,15 @@ export function AppLink({
   medium = "site",
   className,
   tabIndex,
+  hidden,
   children,
 }: {
   campaign: string;
   medium?: string;
   className?: string;
   tabIndex?: number;
+  /** Tucked away off screen: keep it out of the accessibility tree. */
+  hidden?: boolean;
   children: ReactNode;
 }) {
   const open = useStorePicker((s) => s.open);
@@ -41,7 +44,7 @@ export function AppLink({
     else open({ campaign, medium });
   };
   return (
-    <a href={appHref(campaign, medium)} onClick={onClick} className={className} tabIndex={tabIndex}>
+    <a href={appHref(campaign, medium)} onClick={onClick} className={className} tabIndex={tabIndex} aria-hidden={hidden || undefined}>
       {children}
     </a>
   );
@@ -50,20 +53,25 @@ export function AppLink({
 const STORE_BTN =
   "flex min-h-14 items-center gap-3 rounded-2xl bg-ink px-5 py-2.5 text-paper transition-[transform,background-color] duration-200 ease-[var(--ease-out-strong)] hover:bg-maroon-deep active:scale-[0.97]";
 
-export function StoreButtons({ campaign, medium = "site" }: { campaign: string; medium?: string }) {
+const STORE_LIGHT =
+  "flex min-h-16 items-center justify-center gap-3 rounded-2xl bg-paper px-5 py-3 text-ink shadow-[0_18px_36px_-20px_rgba(0,0,0,0.6)] transition-[transform,background-color] duration-200 ease-[var(--ease-out-strong)] hover:bg-white active:scale-[0.97]";
+
+export function StoreButtons({ campaign, medium = "site", tone = "dark" }: { campaign: string; medium?: string; tone?: "dark" | "light" }) {
+  const btn = tone === "light" ? STORE_LIGHT : STORE_BTN;
+  const sub = tone === "light" ? "text-muted" : "text-paper/70";
   return (
-    <div className="grid gap-3 sm:grid-cols-2">
-      <a href={storeUrl("ios", campaign, medium)} className={STORE_BTN} target="_blank" rel="noopener noreferrer">
+    <div className="grid gap-3 sm:grid-cols-2" data-store-buttons>
+      <a href={storeUrl("ios", campaign, medium)} className={btn} target="_blank" rel="noopener noreferrer">
         <AppleIcon />
         <span className="text-left leading-tight">
-          <span className="block text-[12px] text-paper/70">Download on the</span>
+          <span className={`block text-[12px] ${sub}`}>Download on the</span>
           <span className="block text-[17px] font-medium">App Store</span>
         </span>
       </a>
-      <a href={storeUrl("android", campaign, medium)} className={STORE_BTN} target="_blank" rel="noopener noreferrer">
+      <a href={storeUrl("android", campaign, medium)} className={btn} target="_blank" rel="noopener noreferrer">
         <PlayIcon />
         <span className="text-left leading-tight">
-          <span className="block text-[12px] text-paper/70">Get it on</span>
+          <span className={`block text-[12px] ${sub}`}>Get it on</span>
           <span className="block text-[17px] font-medium">Google Play</span>
         </span>
       </a>

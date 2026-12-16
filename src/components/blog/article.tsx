@@ -206,8 +206,8 @@ export function ArticlePage({
             <div className="lg:col-span-5">
               <p className="text-lg leading-relaxed text-paper/75">
                 One personal invitation for each household, only their events,
-                and one live count of replies for each event. Your first 100
-                invitations are free.
+                and one live count of replies for each event. Each celebration
+                starts with 100 free credits.
               </p>
               <AppLink
                 campaign={post.slug}
@@ -258,7 +258,7 @@ function TocList({ post }: { post: BlogPost }) {
         <li key={h.id}>
           <a
             href={`#${h.id}`}
-            className="block py-1.5 leading-snug text-muted transition-colors duration-150 hover:text-maroon lg:-ml-px lg:border-l lg:border-transparent lg:pl-4 lg:hover:border-maroon"
+            className="block py-2.5 leading-snug text-muted lg:py-1.5 transition-colors duration-150 hover:text-maroon lg:-ml-px lg:border-l lg:border-transparent lg:pl-4 lg:hover:border-maroon"
           >
             {h.text}
           </a>

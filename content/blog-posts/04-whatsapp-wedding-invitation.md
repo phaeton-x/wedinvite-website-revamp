@@ -64,7 +64,7 @@ This helps when parents, siblings and friends each bring their own guest lists. 
 
 ## Messages and credits
 
-Your first 100 invitations are free. Every message sent to a guest uses 1 credit, including invitations, reminders, change or cancellation messages and thank-you messages. If you do not have enough credits, you need to buy more before you can send. Credits are shown on the Invites page; you can upgrade or top up from the Profile page. Credit packs are ₹249 for 200 credits, ₹499 for 500 credits and ₹999 for 1,200 credits. See [how WedInvite credits work](/blog/wedinvite-credits-explained).
+Each celebration starts with 100 free credits. Every WhatsApp message sent to a guest household uses 1 credit, including invitations, reminders, change or cancellation messages and thank-you messages. A credit is used only when the message is delivered. If you do not have enough credits, you need to buy more before you can send. Credits are shown on the Invites page; you can upgrade or top up from the Profile page. Credit packs are ₹249 for 200 credits, ₹499 for 500 credits and ₹999 for 1,200 credits. Credits belong to that celebration, and credits for a celebration expire 30 days after that celebration is archived. See [how WedInvite credits work](/blog/wedinvite-credits-explained).
 
 ## WhatsApp wedding invitations: etiquette in brief
 

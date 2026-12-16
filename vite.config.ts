@@ -175,6 +175,20 @@ export default defineConfig(({ command, isPreview }) => ({
             // manifest + head-tag middleware). Nitro v3 defaults serverDir to
             // false, so removing this silently unwires /?install=1 on deploys.
             serverDir: "./server",
+            // Old pages from the previous site, sent to where that content lives now.
+            routeRules: Object.fromEntries(
+              (
+                [
+                  ["/pricing", "/#pricing"],
+                  ["/faq", "/#questions"],
+                  ["/features", "/#work"],
+                  ["/about", "/"],
+                ] as const
+              ).flatMap(([from, to]) => [
+                [from, { redirect: { to, status: 301 } }],
+                [`${from}/`, { redirect: { to, status: 301 } }],
+              ]),
+            ),
           }),
         ]
       : []),

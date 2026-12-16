@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Check, Copy } from "lucide-react";
-import { BTN } from "@/components/landing/ui";
+import { BTN, PillFill } from "@/components/landing/ui";
 
 const EVENTS = ["Wedding", "Reception", "Engagement", "Mehendi", "Haldi", "Sangeet"] as const;
 
@@ -80,15 +80,25 @@ export function WordingGenerator() {
         </label>
         <fieldset>
           <legend className="text-[15px] text-muted">Tone</legend>
-          <div className="mt-1.5 flex rounded-full bg-paper p-1 ring-1 ring-line">
+          <div className="relative mt-1.5 flex rounded-full bg-paper p-1 ring-1 ring-line">
+            <span
+              className="absolute top-1 bottom-1 left-1 rounded-full shadow-[0_6px_14px_-8px_rgba(74,18,28,0.8)] transition-transform duration-300 ease-[var(--ease-out-strong)]"
+              style={{
+                width: `calc((100% - 0.5rem) / ${TONES.length})`,
+                transform: `translateX(${TONES.findIndex((t) => t.id === tone) * 100}%)`,
+              }}
+              aria-hidden="true"
+            >
+              <PillFill at={tone} />
+            </span>
             {TONES.map((item) => (
               <button
                 key={item.id}
                 type="button"
                 aria-pressed={tone === item.id}
                 onClick={() => setTone(item.id)}
-                className={`min-h-10 flex-1 rounded-full pt-0.5 text-sm font-medium transition-[background-color,color,transform] duration-200 ease-[var(--ease-out-strong)] active:scale-[0.97] ${
-                  tone === item.id ? "bg-maroon text-paper" : "text-muted hover:text-ink"
+                className={`relative z-10 min-h-10 flex-1 rounded-full pt-0.5 text-sm font-medium transition-[color,transform] duration-200 ease-[var(--ease-out-strong)] active:scale-[0.97] ${
+                  tone === item.id ? "text-paper" : "text-muted hover:text-ink"
                 }`}
               >
                 {item.label}
