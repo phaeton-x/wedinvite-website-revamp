@@ -523,19 +523,46 @@ function AppPinned({ small = false }: { small?: boolean }) {
  */
 const PHONE_ZOOM = 0.58;
 
+/* The title over each side of the comparison: a cross for the usual way, a
+   tick for WedInvite, set large in the display face. */
+function SideTitle({ fix = false, compact = false }: { fix?: boolean; compact?: boolean }) {
+  const Icon = fix ? Check : X;
+  return (
+    <span
+      className={`flex items-center font-display leading-none font-[560] tracking-[-0.01em] whitespace-nowrap ${
+        compact ? "gap-1.5 text-[1.12rem]" : "gap-3 text-[2rem] lg:text-[2.25rem] xl:text-[1.8rem] 2xl:text-[2.1rem]"
+      } ${fix ? "text-maroon" : "text-ink/75"}`}
+    >
+      <span
+        className={`grid shrink-0 place-items-center rounded-full ${compact ? "size-5" : "size-9 xl:size-8"} ${
+          fix ? "bg-maroon text-paper" : "bg-ink/10 text-ink/60"
+        }`}
+        aria-hidden="true"
+      >
+        <Icon className={compact ? "size-3" : "size-[18px] xl:size-4"} strokeWidth={3} />
+      </span>
+      {fix ? "With WedInvite" : "The usual way"}
+    </span>
+  );
+}
+
 function PhonePairs() {
   const half = "flex flex-col items-center px-2 pt-4 pb-5";
   return (
     <div className="mt-8 sm:hidden">
       <div className="grid grid-cols-2 divide-x divide-ink/10 overflow-hidden rounded-[1.75rem] bg-cream ring-1 ring-line">
         <figure className={half}>
-          <figcaption className={`${CAPS} mb-3 text-[11.5px] text-muted`}>The usual way</figcaption>
+          <figcaption className="mb-4">
+            <SideTitle compact />
+          </figcaption>
           <div style={{ zoom: PHONE_ZOOM }}>
             <ChatScreen />
           </div>
         </figure>
         <figure className={half}>
-          <figcaption className={`${CAPS} mb-3 text-[11.5px] text-maroon`}>With WedInvite</figcaption>
+          <figcaption className="mb-4">
+            <SideTitle fix compact />
+          </figcaption>
           <div style={{ zoom: PHONE_ZOOM }}>
             <AppPinned />
           </div>
@@ -605,14 +632,18 @@ function Pains() {
           <figure className={`${card} bg-wall`}>
             <ChatScreen />
             <figcaption className="w-full">
-              <p className={`${CAPS} mb-4 text-muted`}>The usual way</p>
+              <p className="mb-5">
+                <SideTitle />
+              </p>
               <PairList items={NOTES.map((n) => n.text)} />
             </figcaption>
           </figure>
 
           <figure className={`${card} bg-cream`}>
             <figcaption className="order-2 w-full sm:order-1">
-              <p className={`${CAPS} mb-4 text-maroon`}>With WedInvite</p>
+              <p className="mb-5">
+                <SideTitle fix />
+              </p>
               <PairList items={FIXES} fix />
             </figcaption>
             <div className="order-1 sm:order-2">
