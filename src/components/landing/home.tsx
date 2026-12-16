@@ -72,12 +72,12 @@ const PACKS = [
 
 const REPLIES = [
   { who: "Meena Aunty", initial: "M", status: "Attending", event: "Wedding", tone: "yes" },
-  { who: "Ramesh Uncle", initial: "R", status: "Attending", event: "Reception · 4 guests", tone: "yes" },
+  { who: "Ramesh Uncle", initial: "R", status: "Invited", event: "Wedding · Reception", tone: "sent" },
   { who: "Sunita Aunty", initial: "S", status: "Not attending", event: "Reception", tone: "no" },
   { who: "Rohan & Meera", initial: "R", status: "Attending", event: "Sangeet · 2 guests", tone: "yes" },
-  { who: "Farah Khan", initial: "F", status: "Attending", event: "Mehendi", tone: "yes" },
+  { who: "Farah Khan", initial: "F", status: "Invited", event: "Mehendi · Sangeet", tone: "sent" },
   { who: "Vikram Uncle", initial: "V", status: "Attending", event: "Wedding · 3 guests", tone: "yes" },
-  { who: "Anjali", initial: "A", status: "Not attending", event: "Haldi", tone: "no" },
+  { who: "Anjali", initial: "A", status: "Invited", event: "Haldi", tone: "sent" },
   { who: "Joseph & Family", initial: "J", status: "Attending", event: "Reception · 5 guests", tone: "yes" },
 ] as const;
 
@@ -162,6 +162,7 @@ function Reply({
   compact?: boolean;
 }) {
   const yes = item.tone === "yes";
+  const sent = item.tone === "sent";
   return (
     <div
       className={`enter-arrive flex items-center gap-3 rounded-2xl bg-paper/95 shadow-[0_18px_36px_-18px_rgba(31,23,20,0.5),0_2px_6px_-2px_rgba(31,23,20,0.12)] ring-1 ring-ink/5 backdrop-blur-md ${
@@ -192,11 +193,13 @@ function Reply({
       <span
         className={`ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full font-medium ${
           compact ? "px-2 pt-1 pb-0.5 text-[11.5px]" : "px-2.5 pt-1 pb-0.5 text-[12.5px]"
-        } ${yes ? "bg-yes-bg text-yes" : "bg-[#f4e6e3] text-no"}`}
+        } ${yes ? "bg-yes-bg text-yes" : sent ? "bg-[#e4f1fa] text-[#1d6fa5]" : "bg-[#f4e6e3] text-no"}`}
       >
         <span className="tick grid size-3.5 -translate-y-px place-items-center rounded-full bg-current">
           {yes ? (
             <Check className="size-2.5 text-paper" strokeWidth={3} aria-hidden="true" />
+          ) : sent ? (
+            <CheckCheck className="size-2.5 text-paper" strokeWidth={3} aria-hidden="true" />
           ) : (
             <X className="size-2.5 text-paper" strokeWidth={3} aria-hidden="true" />
           )}
@@ -212,16 +215,17 @@ function Hero() {
     <section className="relative isolate flex flex-col overflow-hidden bg-wall lg:block lg:min-h-[max(100svh,720px)]">
       <Lotus className="-z-10 bottom-[-15rem] left-[-13rem] hidden size-[38rem] text-brass/[0.24] lg:block" />
       <Lotus className="-z-10 top-[36%] right-[-12rem] size-[26rem] text-brass/[0.2] lg:hidden" />
-      <div className={`${WRAP} relative z-10 mt-7 pb-16 sm:mt-8 sm:pb-20 lg:mt-0 lg:pt-[max(8.5rem,17svh)] lg:pb-0`}>
+      <div className={`${WRAP} relative z-10 mt-6 pb-16 sm:mt-8 sm:pb-20 lg:mt-0 lg:pt-[max(8.5rem,17svh)] lg:pb-0`}>
         {/* Phones: headline, then both buttons, so they sit above the fold; the
             description follows. Wider screens keep the usual order. */}
         <div className="flex max-w-[36rem] flex-col sm:block lg:max-w-[min(46rem,54vw)]">
           <h1
-            className="enter font-display text-[2.3rem] leading-[1] font-[520] min-[400px]:text-[2.45rem] sm:leading-[0.94] tracking-[-0.018em] text-ink sm:text-[4.5rem] lg:text-[clamp(3.6rem,5vw,5.25rem)]"
+            className="enter font-display text-[2.12rem] leading-[0.98] font-[520] min-[400px]:text-[2.45rem] sm:leading-[0.94] tracking-[-0.018em] text-ink sm:text-[4.5rem] lg:text-[clamp(3.6rem,5vw,5.25rem)]"
             style={d(80)}
           >
-            <em className="font-[500] text-maroon italic">Personalised</em>{" "}
-            WhatsApp wedding invitations for your guests.
+            Every family gets{" "}
+            <em className="font-[500] whitespace-nowrap text-maroon italic">their own</em>{" "}
+            wedding invitation, on WhatsApp.
           </h1>
           <p
             className="enter order-3 mt-7 max-w-[31rem] text-[17px] leading-relaxed text-ink/70 sm:text-xl"
@@ -232,7 +236,7 @@ function Hero() {
             guests who haven't replied, so you just tap Send.
           </p>
           <div
-            className="enter order-2 mt-5 flex flex-col gap-2.5 sm:mt-9 sm:flex-row sm:items-center sm:gap-3"
+            className="enter order-2 mt-4 flex flex-col gap-2.5 sm:mt-9 sm:flex-row sm:items-center sm:gap-3"
             style={d(320)}
           >
             <AppLink campaign="home-hero" className={PRIMARY}>
