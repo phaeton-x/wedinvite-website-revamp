@@ -10,7 +10,7 @@ const DESCRIPTION =
 const FAQ = [
   {
     q: "What is WedInvite?",
-    a: "WedInvite is a mobile app for a multi-part celebration. The Host builds the guest list, sends a personalised WhatsApp invitation to each guest, and sees RSVPs as they arrive.",
+    a: "WedInvite by Matrimony.com is a mobile app for Indian weddings with many events. The Host builds the guest list, sends each household one personal WhatsApp invitation with only their events, and sees RSVPs for every event as they arrive.",
   },
   {
     q: "Is WedInvite on Android and iPhone?",
@@ -29,8 +29,8 @@ const FAQ = [
     a: "No. Each guest gets a personal link and opens it in the phone browser. There is no guest login.",
   },
   {
-    q: "How many invitations are free?",
-    a: "Your first 100 invitations are free. Free invitations are used before paid ones.",
+    q: "How many credits are free?",
+    a: "Each celebration starts with 100 free credits. 1 credit = 1 WhatsApp message to a household, including invitations, follow-ups and reminders. Free credits are used before paid ones.",
   },
   {
     q: "Can I import my contacts?",
@@ -45,8 +45,12 @@ const FAQ = [
     a: "Yes. Wedding, Reception, Engagement, Mehendi and Sangeet each keep their own family and guest count.",
   },
   {
-    q: "What do paid invitations cost?",
-    a: "After the free invitations: ₹249 for 200, ₹499 for 500, and ₹999 for 1,200. Invitations belong to that celebration. They are not carried to another one.",
+    q: "What do paid credits cost?",
+    a: "After the 100 free credits: ₹249 for 200 credits, ₹499 for 500 credits, and ₹999 for 1,200 credits. Credits belong to that celebration and are not carried to another one.",
+  },
+  {
+    q: "Do credits expire?",
+    a: "Credits for a celebration expire 30 days after that celebration is archived.",
   },
 ];
 
@@ -82,7 +86,7 @@ const schema = {
         "@type": "Offer",
         price: "0",
         priceCurrency: "INR",
-        description: "Your first 100 invitations are free",
+        description: "Each celebration starts with 100 free credits",
       },
       description: DESCRIPTION,
     },

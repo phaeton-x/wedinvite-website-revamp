@@ -61,7 +61,7 @@ An app becomes useful when the list is long, there are many households, several 
 
 ## Where WedInvite fits
 
-WedInvite by Matrimony.com is built for weddings with many functions. You add your guests, choose which events each guest is invited to, and send each household one personal WhatsApp invitation listing only their events. Guests open it with one tap, with no app or account. You can see replies for each event, send reminders, and invite family as Co-Hosts or Contributors who add their own guests. The app is available on Android and iPhone, and the app itself is in English only. Your first 100 invitations are free; see [how WedInvite credits work](/blog/wedinvite-credits-explained).
+WedInvite by Matrimony.com is built for weddings with many functions. You add your guests, choose which events each guest is invited to, and send each household one personal WhatsApp invitation listing only their events. Guests open it with one tap, with no app or account. You can see replies for each event, send reminders, and invite family as Co-Hosts or Contributors who add their own guests. The app is available on Android and iPhone, and the app itself is in English only. Each celebration starts with 100 free credits; see [how WedInvite credits work](/blog/wedinvite-credits-explained).
 
 **What WedInvite does not do:** it is not a custom card editor or design tool (you choose from ready card options), and it does not include budget or vendor management. If you want a custom-designed card or video, use a design tool for that, and use WedInvite to send and track the invitations.
 

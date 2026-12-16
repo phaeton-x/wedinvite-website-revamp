@@ -314,7 +314,7 @@ export const BLOG_POSTS: BlogPost[] = [
     "updated": "2026-12-02",
     "priority": 4,
     "pillar": true,
-    "minutes": 4,
+    "minutes": 5,
     "related": [
       "wedding-invitation-message-for-whatsapp",
       "wedding-rsvp-messages",
@@ -2067,14 +2067,14 @@ export const BLOG_POSTS: BlogPost[] = [
     "path": "/blog/wedinvite-credits-explained",
     "kind": "blog",
     "title": "How WedInvite Credits Work: 1 Credit Per Message",
-    "description": "How WedInvite credits work: 1 credit per message, your first 100 invitations are free, and packs from ₹249.",
+    "description": "How WedInvite credits work: 1 credit per WhatsApp message, 100 free credits per celebration, and packs from ₹249.",
     "keyword": "wedinvite credits",
     "keywords": [
       "wedinvite messages",
-      "wedinvite free invitations",
-      "how many invitations are free on wedinvite"
+      "wedinvite free credits",
+      "how many credits are free on wedinvite"
     ],
-    "updated": "2026-12-02",
+    "updated": "2026-12-16",
     "priority": 27,
     "pillar": false,
     "minutes": 2,
@@ -2103,6 +2103,10 @@ export const BLOG_POSTS: BlogPost[] = [
         "text": "What happens when credits run out"
       },
       {
+        "id": "do-credits-expire",
+        "text": "Do credits expire?"
+      },
+      {
         "id": "credit-packs",
         "text": "Credit packs"
       },
@@ -2122,7 +2126,7 @@ export const BLOG_POSTS: BlogPost[] = [
     "faq": [
       {
         "q": "How many credits do I get for free?",
-        "a": "Your first 100 invitations are free. Each celebration starts with 100 free credits."
+        "a": "Each celebration starts with 100 free credits."
       },
       {
         "q": "How many credits does one message use?",
@@ -2134,7 +2138,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         "q": "Are credits per wedding or per account?",
-        "a": "The first 100 invitations are free for a celebration. Check the app for whether unused credits stay with that celebration or with your account."
+        "a": "Credits belong to one celebration and cannot be moved to another. Each celebration starts with 100 free credits."
       },
       {
         "q": "What if I run out of free credits?",

@@ -4,6 +4,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { CARDS, GROUPS } from "@/lib/cards";
 import {
+  PillFill,
   ARROW,
   AppLink,
   BTN,
@@ -98,8 +99,9 @@ function DesignsPage() {
         </section>
 
         <nav aria-label="Design styles" className="sticky top-[4.5rem] z-30 border-b border-line bg-paper/85 backdrop-blur-xl">
-          <div className={`${WRAP} flex items-center gap-3 py-2`}>
-            <div className="flex min-w-0 flex-1 gap-1 overflow-x-auto [scrollbar-width:none]">
+          <div className={`${WRAP} flex flex-col gap-1.5 py-2 sm:flex-row sm:items-center sm:gap-3`}>
+            {/* Phones: the style links get the full width; the toggle sits on its own row below. */}
+            <div className="-mx-2 flex min-w-0 flex-1 gap-1 overflow-x-auto [scrollbar-width:none] sm:mx-0">
             {GROUPS.map((g) => (
               <a
                 key={g.id}
@@ -110,11 +112,13 @@ function DesignsPage() {
               </a>
             ))}
             </div>
-            <div role="group" aria-label="Show designs as" className="relative flex shrink-0 rounded-full bg-cream p-1">
+            <div role="group" aria-label="Show designs as" className="relative order-first flex shrink-0 self-start rounded-full bg-cream p-1 sm:order-none sm:self-auto">
               <span
-                className={`absolute top-1 bottom-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-maroon transition-transform duration-300 ease-[var(--ease-out-strong)] ${showCards ? "translate-x-full" : ""}`}
+                className={`absolute top-1 bottom-1 left-1 w-[calc(50%-0.25rem)] rounded-full shadow-[0_6px_14px_-8px_rgba(74,18,28,0.8)] transition-transform duration-300 ease-[var(--ease-out-strong)] ${showCards ? "translate-x-full" : ""}`}
                 aria-hidden="true"
-              />
+              >
+                <PillFill at={showCards ? "cards" : "doors"} />
+              </span>
               {[
                 [false, "Doors"],
                 [true, "Cards"],
@@ -124,7 +128,7 @@ function DesignsPage() {
                   type="button"
                   aria-pressed={showCards === v}
                   onClick={() => setShowCards(v as boolean)}
-                  className={`relative z-10 min-h-9 w-[4.75rem] rounded-full pt-0.5 text-sm font-medium transition-colors duration-200 ${showCards === v ? "text-paper" : "text-muted hover:text-ink"}`}
+                  className={`relative z-10 min-h-11 w-[4.75rem] rounded-full sm:min-h-9 pt-0.5 text-sm font-medium transition-[color,transform] duration-200 ease-[var(--ease-out-strong)] active:scale-[0.96] ${showCards === v ? "text-paper" : "text-muted hover:text-ink"}`}
                 >
                   {label}
                 </button>
@@ -139,7 +143,7 @@ function DesignsPage() {
             <section
               key={g.id}
               id={g.id}
-              className={`scroll-mt-32 ${gi % 2 ? "bg-cream" : "bg-paper"}`}
+              className={`scroll-mt-48 sm:scroll-mt-32 ${gi % 2 ? "bg-cream" : "bg-paper"}`}
             >
               <div className={`${WRAP} py-20 lg:py-28`}>
                 <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-end lg:gap-16">
